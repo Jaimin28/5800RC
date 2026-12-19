@@ -1,0 +1,59 @@
+# Local environment, Shopify CLI sessions and private credentials
+.env
+.env.*
+!.env.example
+.shopify/
+shopify.theme.toml
+shopify.theme.*.toml
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Store-specific exports and local copies of theme settings
+/exports/
+/imports/
+/store-data/
+*.csv
+/config/settings_data.*.json
+
+# Design references, archives and generated packages
+/5800-RC*.html
+/index.html
+/collection.html
+/product.html
+/reference/
+/references/
+/screenshots/
+/docs/client-notes.md
+*.zip
+*.tar.gz
+*.7z
+*.psd
+*.ai
+
+# Dependencies, caches, test output and logs
+node_modules/
+.bundle/
+vendor/bundle/
+.cache/
+.sass-cache/
+coverage/
+playwright-report/
+test-results/
+/dist/
+/build/
+/tmp/
+*.log
+
+# Local tooling and operating system files
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
