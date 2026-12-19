@@ -1,0 +1,19 @@
+{
+  "name": "5800rc-pop",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "shopify theme check --fail-level warning && node tests/validate.cjs",
+    "test": "node tests/testhome.cjs && node tests/test.cjs && node tests/testcart.cjs && node tests/testcart.cjs gifts",
+    "preview": "node tests/preview.cjs",
+    "package": "shopify theme package --no-input"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.2.8",
+    "liquidjs": "10.31.0",
+    "playwright": "1.66.1"
+  }
+}
