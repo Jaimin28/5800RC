@@ -10,4 +10,10 @@ The repository root is the theme root. Keep the original design exports, interna
 - `dev` integrates tested changes before release.
 - `work/<short-description>` starts at the latest `dev`. Each branch covers one feature or fix and returns to `dev` through a pull request.
 
-The initial commit establishes the repository. Theme implementation follows in separate feature pull requests.
+See [Contributing](CONTRIBUTING.md) for the branch workflow, commit examples, review checklist and file policy.
+
+## Design reference
+
+The approved snapshot is `5800-RC-redesign-pop.html`. Its SHA-256 digest is `3f6d61f16afa4e8a82d0c6a11b36b38bef65c8e4da4c4ef961e5c98c1fa3bbbf`. Use a local copy to compare storefront changes. Record any approved change to the reference in its own PR.
+
+This repository currently contains the project setup. Installable theme files will arrive in feature pull requests.
