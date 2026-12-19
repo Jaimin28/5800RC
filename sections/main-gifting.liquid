@@ -1,0 +1,137 @@
+{% assign snacks = settings.snacks | default: collections.all %}
+{% assign packaging = settings.packaging | default: all_products['gift-packaging'] %}
+<div data-gifting>
+  <template data-gift-config>
+    {% for variant in packaging.variants %}
+      <span data-package="{{ variant.title | escape }}" data-id="{{ variant.id }}" data-price="{{ variant.price }}" data-available="{{ variant.available }}"></span>
+    {% endfor %}
+    {% for item in snacks.products %}
+      {% assign pack = item.variants | where: 'title', '100g' | first %}
+      {% if pack != blank %}
+        <span data-snack="{{ item.handle }}" data-title="{{ item.title | escape }}" data-id="{{ pack.id }}" data-price="{{ pack.price }}" data-available="{{ pack.available }}">
+          {% render 'photo', item: item, index: 1, thumb: true %}
+        </span>
+      {% endif %}
+    {% endfor %}
+    <span data-hamper="crowd" data-name="{{ section.settings.crowd_name | escape }}" data-line="{{ section.settings.crowd_line | escape }}"
+      data-items="{{ section.settings.crowd_handles | escape }}" data-ribbon="gold" data-box="trio"></span>
+    <span data-hamper="festive" data-name="{{ section.settings.festive_name | escape }}" data-line="{{ section.settings.festive_line | escape }}"
+      data-items="{{ section.settings.festive_handles | escape }}" data-ribbon="saffron" data-box="half"></span>
+    <span data-hamper="desk" data-name="{{ section.settings.desk_name | escape }}" data-line="{{ section.settings.desk_line | escape }}"
+      data-items="{{ section.settings.desk_handles | escape }}" data-ribbon="blush" data-box="grand"></span>
+  </template>
+  <noscript><p class="wrap">Enable JavaScript to customise a gift box.</p></noscript>
+<section class="gift-hero" aria-labelledby="gift-title">
+      <div class="wrap gift-hero__grid">
+        <div class="gift-hero__copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Gifting</span></nav>
+          <p class="eyebrow">Gift boxes and hampers</p>
+          <h1 class="h1" id="gift-title">{{ section.settings.title }}</h1>
+          <p class="lede">{{ section.settings.intro | escape }}</p>
+          <div class="hero__ctas">
+            <a class="btn" href="#builder">Build your box <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#hampers">Ready-made hampers</a>
+          </div>
+        </div>
+        <div class="gift-hero__stage">
+          <div data-gift-stage></div>
+          <div class="note-card note-card--hero"><span>To Meera,</span><p>Happy Diwali! Save me the caramel one.</p><span>— Arjun</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="trust" aria-label="What every gift box includes">
+      <ul class="wrap gift-perk-row" data-gift-perks></ul>
+    </section>
+    <section class="section section--alt hampers" id="hampers" aria-labelledby="hampers-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">Ready-made hampers</p><h2 class="h2" id="hampers-title">Boxed, tied, <em>ready.</em></h2><p class="lede">Three boxes, already packed and tied. Add one as it is, or customise it in the builder below.</p></header>
+        <div class="hamper-grid" data-hampers></div>
+      </div>
+    </section>
+    <section class="section builder" id="builder" aria-labelledby="builder-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">Build your own</p><h2 class="h2" id="builder-title">Fill a box, <em>your way.</em></h2><p class="lede">Choose a size, tap snacks to add them, pick a ribbon and write your note. Tap a tin to take it out.</p></header>
+        <div class="builder__grid" data-builder></div>
+      </div>
+    </section>
+    <section class="section section--alt occasions" aria-labelledby="occasions-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">Occasions</p><h2 class="h2" id="occasions-title">A box for <em>every occasion.</em></h2></header>
+        <ul class="occasion-list" data-occasions data-reveal></ul>
+      </div>
+    </section>
+</div>
+
+{% schema %}
+{
+  "name": "Gift builder",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Heading",
+      "default": "Gifts that go <em>crunch.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Boxes of three, six or nine gourmet snacks with a hand-tied ribbon and your note inside. For festivals, birthdays and every thank-you in between."
+    },
+    {
+      "type": "text",
+      "id": "crowd_name",
+      "label": "Hamper name",
+      "default": "The Crowd Pleaser"
+    },
+    {
+      "type": "textarea",
+      "id": "crowd_line",
+      "label": "Hamper description",
+      "default": "Our three most-loved flavours, boxed and ready to hand over."
+    },
+    {
+      "type": "textarea",
+      "id": "crowd_handles",
+      "label": "Snack handles (3)",
+      "default": "smoked-caramel-sea-salt-popcorn,truffle-parmesan-popcorn,himalayan-pink-salt-makhana"
+    },
+    {
+      "type": "text",
+      "id": "festive_name",
+      "label": "Hamper name",
+      "default": "The Festive Box"
+    },
+    {
+      "type": "textarea",
+      "id": "festive_line",
+      "label": "Hamper description",
+      "default": "Caramel, cocoa and warm spice for Diwali and every celebration after."
+    },
+    {
+      "type": "textarea",
+      "id": "festive_handles",
+      "label": "Snack handles (6)",
+      "default": "smoked-caramel-sea-salt-popcorn,dark-chocolate-drizzle-popcorn,masala-roasted-cashew-mix,cracked-pepper-roasted-almonds,cocoa-almond-protein-bites,truffle-parmesan-popcorn"
+    },
+    {
+      "type": "text",
+      "id": "desk_name",
+      "label": "Hamper name",
+      "default": "The Big Desk Drop"
+    },
+    {
+      "type": "textarea",
+      "id": "desk_line",
+      "label": "Hamper description",
+      "default": "Nine packs across all three collections, made for sharing at work."
+    },
+    {
+      "type": "textarea",
+      "id": "desk_handles",
+      "label": "Snack handles (9)",
+      "default": "truffle-parmesan-popcorn,jalapeno-cheddar-kick-popcorn,dark-chocolate-drizzle-popcorn,himalayan-pink-salt-makhana,peri-peri-roasted-chickpeas,cracked-pepper-roasted-almonds,cheese-herb-protein-puffs,peri-peri-soy-protein-crisps,peanut-butter-protein-clusters"
+    }
+  ]
+}
+{% endschema %}

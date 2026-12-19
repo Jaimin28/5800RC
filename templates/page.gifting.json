@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main-gifting": {
+      "type": "main-gifting"
+    }
+  },
+  "order": [
+    "main-gifting"
+  ]
+}
