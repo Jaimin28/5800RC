@@ -1,0 +1,39 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "5800 RC Pop",
+    "theme_author": "5800 RC",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/Jaimin28/5800RC/tree/dev",
+    "theme_support_url": "https://github.com/Jaimin28/5800RC/issues"
+  },
+  {
+    "name": "Storefront",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Brand seal"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping",
+        "label": "Free shipping threshold",
+        "info": "In store currency. Match the shipping rate configured in Shopify.",
+        "default": 799
+      },
+      {
+        "type": "collection",
+        "id": "snacks",
+        "label": "Snack collection",
+        "info": "Use a collection of snacks only. Exclude gift packaging."
+      },
+      {
+        "type": "product",
+        "id": "packaging",
+        "label": "Gift packaging product",
+        "info": "Use variants named Trio, Half Dozen and Grand."
+      }
+    ]
+  }
+]

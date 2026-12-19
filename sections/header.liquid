@@ -1,0 +1,124 @@
+<div class="announce" role="region" aria-label="Announcements">
+    <p>Free shipping on orders over {{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}<span class="announce__extra"> · {{ section.settings.announcement | escape }}</span></p>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <button class="icon-btn menu-toggle" type="button" data-open="menu" aria-label="Open menu">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav nav--start" aria-label="Collections">
+{% if section.settings.primary != blank %}
+          {% for link in section.settings.primary.links %}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+        <a href="{{ routes.all_products_collection_url }}" data-nav="shop">Shop all</a>
+        <a href="{{ routes.root_url }}collections/popcorn" data-nav="popcorn">Popcorn</a>
+        <a href="{{ routes.root_url }}collections/roasted" data-nav="roasted">Roasted</a>
+        <a href="{{ routes.root_url }}collections/protein" data-nav="protein">Protein</a>
+        {% endif %}
+      </nav>
+      <a class="brand" href="{{ routes.root_url }}" aria-label="5800 RC Gourmet Snacks, home">
+        {% if settings.logo != blank %}
+          {{ settings.logo | image_url: width: 220 | image_tag: alt: '' }}
+        {% else %}
+          <img src="{{ 'logo-seal.svg' | asset_url }}" width="64" height="64" alt="">
+        {% endif %}
+      </a>
+      <nav class="nav nav--end" aria-label="Discover">
+{% if section.settings.discover != blank %}
+          {% for link in section.settings.discover.links %}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+        <a href="{{ routes.root_url }}pages/gifting" data-nav="gifting">Gifting</a>
+        <a href="{{ routes.root_url }}#flights">Tasting flights</a>
+        {% endif %}
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open="search" aria-label="Search snacks">
+          <svg class="i"><use href="#i-search"/></svg>
+        </button>
+        <button class="icon-btn bag-btn" type="button" data-open="cart" aria-label="Open bag">
+          <svg class="i"><use href="#i-bag"/></svg>
+          <span class="bag-count{% if cart.item_count > 0 %} has-items{% endif %}" data-bag-count>{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="sheet sheet--cart" id="cart" aria-labelledby="cart-title">
+    <div class="sheet__panel" data-cart-panel></div>
+  </dialog>
+
+  <dialog class="sheet sheet--search" id="search" aria-labelledby="search-title">
+    <div class="sheet__panel">
+      <form class="search-head wrap" action="{{ routes.search_url }}"><input type="hidden" name="type" value="product">
+        <h2 class="sr-only" id="search-title">Find a snack</h2>
+        <svg class="i"><use href="#i-search"/></svg>
+        <label class="sr-only" for="search-input">Search snacks</label>
+        <input id="search-input" name="q" type="search" placeholder="Try caramel, makhana or protein" autocomplete="off">
+        <button class="icon-btn" type="button" data-close aria-label="Close search"><svg class="i"><use href="#i-close"/></svg></button>
+      </form>
+      <div class="search-body wrap" data-search-results aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet sheet--menu" id="menu" aria-label="Menu">
+    <div class="sheet__panel">
+      <div class="menu-head">
+        {% if settings.logo != blank %}
+          {{ settings.logo | image_url: width: 220 | image_tag: alt: '' }}
+        {% else %}
+          <img src="{{ 'logo-seal.svg' | asset_url }}" width="64" height="64" alt="">
+        {% endif %}
+        <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="i"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="menu-links" aria-label="Mobile">
+{% if section.settings.mobile != blank %}
+          {% for link in section.settings.mobile.links %}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+        <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+        <a href="{{ routes.root_url }}collections/popcorn">Gourmet popcorn</a>
+        <a href="{{ routes.root_url }}collections/roasted">Healthy roasted</a>
+        <a href="{{ routes.root_url }}collections/protein">Protein snacks</a>
+        <a href="{{ routes.root_url }}pages/gifting">Gifting</a>
+        <a href="{{ routes.root_url }}#flights">Tasting flights</a>
+        <a href="{{ routes.root_url }}#faq">FAQ</a>
+        {% endif %}
+      </nav>
+      <p class="menu-foot">Free shipping on orders over {{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}</p>
+    </div>
+  </dialog>
+
+{% schema %}
+{
+  "name": "Header and announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement",
+      "default": "Gift boxes now available"
+    },
+    {
+      "type": "link_list",
+      "id": "primary",
+      "label": "Primary menu"
+    },
+    {
+      "type": "link_list",
+      "id": "discover",
+      "label": "Discover menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile",
+      "label": "Mobile menu"
+    }
+  ],
+  "class": "rc-header"
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+<dialog class="rc-modal" id="contact" aria-labelledby="contact-title">
+      <div class="rc-modal__wrap" data-rc-backdrop>
+        <div class="rc-modal__card">
+          <button class="rc-modal__close" type="button" data-rc-close aria-label="Close contact form"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <aside class="rc-modal__side">
+            <h2 class="h2" id="contact-title">Say hello.</h2>
+            <p>A question about an order, a gift box or a bulk pack? Tell us and we will reply within one working day.</p>
+            <div class="rc-modal__pack"><img src="{{ 'smoked-caramel-sea-salt-popcorn-hero.webp' | asset_url }}" alt="" width="360" height="450"></div>
+            <ul class="rc-modal__facts">
+              <li><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping over {{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Gift boxes with your note</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Replies within one working day</li>
+            </ul>
+          </aside>
+          <div class="rc-modal__main">
+            {% form 'contact', id: 'RcContact', class: 'rc-form' %}
+              {% if form.posted_successfully? %}<span data-contact-success></span>{% endif %}
+              {% if form.errors %}<div data-contact-errors>{{ form.errors | default_errors }}</div>{% endif %}
+              <fieldset class="rc-topics"><legend>What is it about?</legend>
+                 {% assign topics = 'Order help,Gifting,Bulk orders,Something else' | split: ',' %}
+                {% for topic in topics %}
+                  <input type="radio" name="contact[Topic]" id="rc-t{{ forloop.index }}" value="{{ topic }}"{% if forloop.first %} checked{% endif %}>
+                  <label for="rc-t{{ forloop.index }}">{{ topic }}</label>
+                {% endfor %}
+              </fieldset>
+              <div class="rc-field"><label for="rc-name">Your name</label><input id="rc-name" name="contact[name]" autocomplete="name" placeholder="Aarav Mehta" required><p class="rc-error" data-err="name"></p></div>
+              <div class="rc-field"><label for="rc-email">Email address</label><input id="rc-email" name="contact[email]" type="email" autocomplete="email" placeholder="you@example.com" required><p class="rc-error" data-err="email"></p></div>
+              <div class="rc-field"><label for="rc-msg">Message</label><textarea id="rc-msg" name="contact[body]" minlength="10" placeholder="How can we help?" required></textarea><p class="rc-error" data-err="message"></p></div>
+              <button class="btn" type="submit"><span>Send message</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            {% endform %}
+            <div class="rc-success" role="status" aria-live="polite">
+              <span class="rc-success__badge"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <h2 class="h2">Message sent.</h2>
+              <p data-rc-thanks>Thanks. We will reply within one working day.</p>
+              <button class="btn btn--ghost" type="button" data-rc-close>Back to snacks</button>
+              <span class="rc-confetti" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
