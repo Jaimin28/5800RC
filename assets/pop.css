@@ -1739,3 +1739,14 @@ button:disabled, .size-opt:has(input:disabled) { opacity: .52; cursor: not-allow
 .flight-opt__thumbs .photo + .photo img { margin-left: -10px; }
 .tray__tin .photo { width: 100%; height: 100%; }
 .photo .pack-label img { height: auto; aspect-ratio: 1; }
+
+.cart-page { max-width: 760px; }
+.cart-page .cart-head h1 { font-size: var(--h2); line-height: 1.1; font-family: var(--font-display); }
+.cart-page .cart-foot { max-width: 480px; margin-left: auto; }
+.cart-line > * { min-width: 0; overflow-wrap: anywhere; }
+.cart-line__gift .tray__seal, .tray__seal { height: auto; }
+.cart-error { padding: 10px 24px; color: var(--gold-700); font-weight: 700; }
+[data-cart-panel][aria-busy=true] { cursor: progress; }
+.sheet--cart .cart-lines { min-height: 0; }
+
+.cart-line__gift .tray, .cart-line__gift .tray__base { display: block; }

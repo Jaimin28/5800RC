@@ -23,6 +23,7 @@
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
   <script src="{{ 'catalogue.js' | asset_url }}" defer></script>
   {% if request.page_type == 'index' %}<script src="{{ 'home.js' | asset_url }}" defer></script>{% endif %}
+  <script src="{{ 'cart.js' | asset_url }}" defer></script>
 </head>
 <body data-view="{% if request.page_type == 'index' %}home{% else %}{{ request.page_type }}{% endif %}"
   data-root="{{ routes.root_url }}" data-shop="{{ routes.all_products_collection_url }}"
@@ -34,6 +35,14 @@
   <main id="main" tabindex="-1">{{ content_for_layout }}</main>
   {% section 'footer' %}
   {% render 'contact' %}
+  <template id="cart-art">
+    {% assign snacks = settings.snacks | default: collections.all %}
+    {% for item in snacks.products %}
+      {% unless item.featured_image %}
+        <span data-handle="{{ item.handle }}">{% render 'photo', item: item, thumb: true %}</span>
+      {% endunless %}
+    {% endfor %}
+  </template>
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>
