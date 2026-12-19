@@ -68,7 +68,7 @@ function thumb(line) {
 function giftIcon(slots, ribbon) {
   const color = {Gold:'#c99a3c',Saffron:'#dc7a2a',Blush:'#dc9a8c',Ivory:'#efe2c6'}[ribbon] || '#c99a3c';
   return `<span class="cart-line__gift"><span class="tray tray--${slots}" style="--ribbon:${color}">
-    <span class="tray__base"></span><span class="tray__lid">
+    <span class="tray__base"><span class="tray__slots">${'<span class="tray__slot is-filled"></span>'.repeat(slots)}</span></span><span class="tray__lid">
       <span class="tray__band tray__band--v"></span><span class="tray__band tray__band--h"></span>
       <svg class="tray__bow" viewBox="0 0 120 84" aria-hidden="true">
     <path d="M56 46 40 82l10-4 6 6 4-36Z"/><path d="M64 46l16 36-10-4-6 6-4-36Z"/>
