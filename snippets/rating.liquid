@@ -1,0 +1,2 @@
+{% assign rating = item.metafields.reviews.rating.value.rating | default: item.metafields.custom.pop.value.rating %}
+{% if rating != blank %}<span class="rating" role="img" aria-label="{{ rating | escape }} out of 5 stars"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>{{ rating | escape }}</span>{% endif %}

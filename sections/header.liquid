@@ -60,7 +60,16 @@
         <input id="search-input" name="q" type="search" placeholder="Try caramel, makhana or protein" autocomplete="off">
         <button class="icon-btn" type="button" data-close aria-label="Close search"><svg class="i"><use href="#i-close"/></svg></button>
       </form>
-      <div class="search-body wrap" data-search-results aria-live="polite"></div>
+      <div class="search-body wrap" data-search-results aria-live="polite">
+        {% assign picks = settings.snacks | default: collections.all %}
+        <h3 class="eyebrow">Popular picks</h3><div class="search-results">
+          {% for item in picks.products limit: 6 %}
+            {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}
+              <a class="mini" href="{{ item.url }}">{% render 'photo', item: item, thumb: true %}<span><strong>{{ item.title | escape }}</strong><small>{{ item.type | escape }} · {{ item.variants.first.title | escape }} · {{ item.variants.first.price | money_without_trailing_zeros }}</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+            {% endunless %}
+          {% endfor %}
+        </div>
+      </div>
     </div>
   </dialog>
 

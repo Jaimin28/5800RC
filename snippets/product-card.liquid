@@ -1,0 +1,24 @@
+{% liquid
+  assign meta = item.metafields.custom.pop.value
+  assign trial = item.variants.first
+  assign rating = item.metafields.reviews.rating.value.rating | default: meta.rating | default: 0
+  assign level = heading | default: 3
+%}
+<article class="card" data-category="{{ meta.category | escape }}" data-reveal
+  data-price="{{ trial.price }}" data-rating="{{ rating | escape }}" data-tags="{{ item.tags | json | escape }}">
+  <div class="card__media">
+    {% render 'photo', item: item, eager: eager %}
+    <span class="card__alt">{% render 'photo', item: item, index: 2 %}</span>
+    <div class="card__badges">
+      {% unless trial.available %}<span class="badge">Sold out</span>
+      {% elsif meta.badges.first != blank %}<span class="badge">{{ meta.badges.first | escape }}</span>{% endunless %}
+    </div>
+    {% render 'quick-add', item: item, style: 'card__add' %}
+  </div>
+  <div class="card__body">
+    <div class="card__meta"><span>{{ meta.short_type | default: item.type | escape }}</span>{% render 'rating', item: item %}</div>
+    {% capture title %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% endcapture %}
+    {% if level == 2 %}<h2 class="card__title">{{ title }}</h2>{% else %}<h3 class="card__title">{{ title }}</h3>{% endif %}
+    <p class="card__price">{{ trial.price | money_without_trailing_zeros }}{% unless item.has_only_default_variant %} <small>/ {{ trial.title | escape }}</small>{% endunless %}</p>
+  </div>
+</article>

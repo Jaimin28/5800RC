@@ -1,0 +1,93 @@
+{% liquid
+  assign key = collection.handle
+  assign crumb = key | capitalize
+  assign title = collection.title
+  assign blurb = collection.description | strip_html
+  assign scene = 'pantry.webp'
+  case key
+    when 'all'
+      assign scene = 'pantry.webp'
+      assign title = section.settings.all_title
+      assign blurb = section.settings.all_blurb
+    when 'popcorn'
+      assign scene = 'popcorn.webp'
+      assign title = section.settings.popcorn_title
+      assign blurb = section.settings.popcorn_blurb
+    when 'roasted'
+      assign scene = 'roasted.webp'
+      assign title = section.settings.roasted_title
+      assign blurb = section.settings.roasted_blurb
+    when 'protein'
+      assign scene = 'protein.webp'
+      assign title = section.settings.protein_title
+      assign blurb = section.settings.protein_blurb
+  endcase
+  if key == 'all'
+    assign crumb = 'Shop'
+  endif
+  assign count = collection.products_count
+  for item in collection.products
+    if item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging'
+      assign count = count | minus: 1
+    endif
+  endfor
+%}
+{% paginate collection.products by 50 %}
+  {% render 'catalogue', items: collection.products, count: count, scene: scene, title: title, blurb: blurb, crumb: crumb, key: key, paginate: paginate %}
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Snack collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "all_title",
+      "label": "All title",
+      "default": "All snacks"
+    },
+    {
+      "type": "textarea",
+      "id": "all_blurb",
+      "label": "All blurb",
+      "default": "From the first pop to the last crumb. Meet the full collection."
+    },
+    {
+      "type": "text",
+      "id": "popcorn_title",
+      "label": "Popcorn title",
+      "default": "Gourmet Popcorn"
+    },
+    {
+      "type": "textarea",
+      "id": "popcorn_blurb",
+      "label": "Popcorn blurb",
+      "default": "Airy kernels, hand-tossed in small batches. Sweet, savoury and everything in between."
+    },
+    {
+      "type": "text",
+      "id": "roasted_title",
+      "label": "Roasted title",
+      "default": "Healthy Roasted"
+    },
+    {
+      "type": "textarea",
+      "id": "roasted_blurb",
+      "label": "Roasted blurb",
+      "default": "A gentler crunch, from pink salt makhana to peppery almonds."
+    },
+    {
+      "type": "text",
+      "id": "protein_title",
+      "label": "Protein title",
+      "default": "Protein Snacks"
+    },
+    {
+      "type": "textarea",
+      "id": "protein_blurb",
+      "label": "Protein blurb",
+      "default": "Puffs, crisps and bites with 10–13g of protein per 40g serving."
+    }
+  ]
+}
+{% endschema %}

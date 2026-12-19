@@ -1,0 +1,46 @@
+<section class="shop-hero" data-category="{{ key | escape }}">
+<div class="wrap shop-hero__grid">
+        <div class="shop-hero__copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ crumb | escape }}</span></nav>
+          <p class="eyebrow">Collection · {{ count }} flavours</p>
+          <h1 class="h1">{{ title | escape }}.</h1>
+          <p class="lede">{{ blurb | escape }}</p>
+          <div class="shop-hero__switch">{% assign keys = 'all,popcorn,roasted,protein' | split: ',' %}
+            {% for group in keys %}
+              <a class="chip" href="{% if group == 'all' %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}collections/{{ group }}{% endif %}" {% if group == key %}aria-current="page" aria-pressed="true"{% endif %}>{{ group | capitalize }}</a>
+            {% endfor %}</div>
+        </div>
+        <div class="shop-hero__media">{% if collection.image %}{{ collection.image | image_url: width: 960 | image_tag: loading: 'eager' }}{% else %}<img src="{{ scene | asset_url }}" width="768" height="960" alt="" fetchpriority="high">{% endif %}</div>
+      </div>
+    </section>
+    <section class="section shop" data-category-key="{{ key | escape }}">
+      <div class="wrap">
+        <div class="filter-bar" data-filter-bar>
+          <div class="filter-bar__groups">
+            <div class="filter-group" role="group" aria-label="Flavour"><span>Flavour</span><button class="chip" type="button" aria-pressed="false" data-filter="flavour" value="Sweet">Sweet</button><button class="chip" type="button" aria-pressed="false" data-filter="flavour" value="Savoury">Savoury</button><button class="chip" type="button" aria-pressed="false" data-filter="flavour" value="Spicy">Spicy</button></div>
+            <div class="filter-group" role="group" aria-label="Diet"><span>Diet</span><button class="chip" type="button" aria-pressed="false" data-filter="diet" value="Vegan">Vegan</button><button class="chip" type="button" aria-pressed="false" data-filter="diet" value="Vegetarian">Vegetarian</button><button class="chip" type="button" aria-pressed="false" data-filter="diet" value="High protein">High protein</button><button class="chip" type="button" aria-pressed="false" data-filter="diet" value="High fibre">High fibre</button></div>
+          </div>
+          <div class="filter-bar__end">
+            <p class="filter-count" data-count aria-live="polite"></p>
+            <label class="sort"><span class="sr-only">Sort by</span>
+              <select data-sort><option value="featured">Featured</option><option value="rating">Top rated</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
+          </div>
+        </div>
+        <div class="product-grid" data-shop-grid>
+          {% for item in items %}
+            {% if item.object_type == 'product' or request.page_type == 'collection' %}
+              {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}
+                {% assign eager = false %}{% if forloop.index <= 4 %}{% assign eager = true %}{% endif %}
+                {% render 'product-card', item: item, heading: 2, eager: eager %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif %}
+        <div class="shop-empty" data-empty hidden>
+          <h2 class="h3">No snacks match <em>that mix.</em></h2>
+          <p>Try removing a filter or two.</p>
+          <button class="btn btn--ghost" type="button" data-clear>Clear filters</button>
+        </div>
+      </div>
+    </section>

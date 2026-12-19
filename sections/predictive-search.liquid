@@ -1,0 +1,28 @@
+{% if predictive_search.performed %}
+  {% assign results = predictive_search.resources.products %}
+{% else %}
+  {% assign snacks = settings.snacks | default: collections.all %}
+  {% assign results = snacks.products %}
+{% endif %}
+<div data-suggestions>
+  <h3 class="eyebrow">{% if predictive_search.performed %}Search results{% else %}Popular picks{% endif %}</h3>
+  <div class="search-results">
+    {% for item in results limit: 10 %}
+      {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}
+        {% assign trial = item.variants.first %}
+        <a class="mini" href="{{ item.url }}" style="--i:{{ forloop.index0 }}">
+          {% render 'photo', item: item, thumb: true %}
+          <span><strong>{{ item.title | escape }}</strong><small>{{ item.type | escape }} · {{ trial.title | escape }} · {{ trial.price | money_without_trailing_zeros }}</small></span>
+          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search suggestions",
+  "settings": []
+}
+{% endschema %}
