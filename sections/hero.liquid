@@ -1,0 +1,175 @@
+{% liquid
+  assign snacks = settings.snacks | default: collections.all
+  assign ratings = 0
+  assign total = 0
+  assign count = snacks.products_count
+  for snack in snacks.products
+    if snack.handle == 'gift-packaging' or snack.id == settings.packaging.id or snack.tags contains 'rc-packaging'
+      assign count = count | minus: 1
+      continue
+    endif
+    assign stars = snack.metafields.reviews.rating.value.rating | default: snack.metafields.custom.pop.value.rating
+    if stars != blank
+      assign total = total | plus: stars
+      assign ratings = ratings | plus: 1
+    endif
+  endfor
+  if ratings > 0
+    assign average = total | times: 1.0 | divided_by: ratings | round: 1
+  endif
+%}<section class="hero" data-hero data-batch="{{ section.settings.batch | escape }}" data-packed="{{ section.settings.packed | escape }}" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{{ section.settings.label | escape }}</p>
+        <h1 class="h1" id="hero-title">{{ section.settings.heading }}</h1>
+        <p class="lede">{{ section.settings.copy | escape }}</p>
+        <div class="hero__ctas">
+          <a class="btn" href="{{ routes.all_products_collection_url }}">{{ section.settings.shop_label | escape }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="{{ routes.root_url }}pages/gifting">{{ section.settings.gift_label | escape }}</a>
+        </div>
+        {% if average %}<p class="hero__proof"><span class="stars" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>{{ average }} out of 5</strong> average rating across our {{ count }} flavours</span></p>{% endif %}
+      </div>
+      <div class="hero__stage">
+        <div class="hero__media" data-hero-slides>
+          {% assign slide_count = 0 %}
+          {% for block in section.blocks %}
+            {% assign handle = block.settings.handle %}
+            {% assign item = block.settings.product | default: all_products[handle] %}
+            {% if item == blank %}{% continue %}{% endif %}
+            {% assign slide_count = slide_count | plus: 1 %}
+            {% assign eager = false %}{% if slide_count == 1 %}{% assign eager = true %}{% endif %}
+            <a class="hero__slide{% if eager %} is-active{% endif %}" href="{{ item.url }}" data-category="{{ item.metafields.custom.pop.value.category | escape }}" {% unless eager %}tabindex="-1" aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+              {% render 'photo', item: item, eager: eager %}
+            </a>
+            {% capture caption %}
+              <span class="eyebrow">{{ block.settings.kicker | escape }}</span>
+              <a href="{{ item.url }}"><strong>{{ item.title | escape }}</strong></a>
+              <span class="hero__caption-note">{{ block.settings.note | escape }}</span>
+              <span class="hero__caption-buy"><span>{{ item.variants.first.price | money_without_trailing_zeros }} <small>/ {{ item.variants.first.title | escape }}</small></span>
+              {% render 'quick-add', item: item, style: 'hero__add' %}</span>
+            {% endcapture %}
+            {% if eager %}{% assign first_caption = caption %}{% endif %}
+            <template data-caption>{{ caption }}</template>
+          {% endfor %}
+          {% if slide_count == 0 %}
+            <a class="hero__slide is-active" href="{{ routes.all_products_collection_url }}">{% render 'photo', item: 'smoked-caramel-sea-salt-popcorn' %}</a>
+          {% endif %}
+        </div>
+        <div class="hero__caption" data-hero-caption aria-live="polite" {% if slide_count == 0 %}hidden{% endif %}>{{ first_caption }}</div>
+        <div class="hero__pager" {% if slide_count < 2 %}hidden{% endif %}>
+          <button class="icon-btn" type="button" data-hero-step="-1" aria-label="Previous snack"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <span class="hero__count" data-hero-count>1 / {{ slide_count }}</span>
+          <button class="icon-btn" type="button" data-hero-step="1" aria-label="Next snack"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Featured snacks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Small-batch gourmet snacks · Made in India"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The future of gourmet <em>snacking.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Introduction",
+      "default": "Popcorn, roasted and protein snacks, hand-tossed in small batches and packed the day they’re seasoned."
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop button",
+      "default": "Shop all snacks"
+    },
+    {
+      "type": "text",
+      "id": "gift_label",
+      "label": "Gifting button",
+      "default": "Build a gift box"
+    },
+    {
+      "type": "text",
+      "id": "batch",
+      "label": "Verified batch number"
+    },
+    {
+      "type": "text",
+      "id": "packed",
+      "label": "Verified packing date"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Featured snacks",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "handle": "smoked-caramel-sea-salt-popcorn",
+            "kicker": "Now popping",
+            "note": "Brittle caramel, a whisper of smoke."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "handle": "himalayan-pink-salt-makhana",
+            "kicker": "Lightly roasted",
+            "note": "Fox nuts with a pinch of pink salt."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "handle": "cocoa-almond-protein-bites",
+            "kicker": "10g+ protein",
+            "note": "Dark cocoa, soft dates, roasted almond."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Featured snacks item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Fallback product handle"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

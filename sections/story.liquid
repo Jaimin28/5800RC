@@ -1,0 +1,102 @@
+<section class="section" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="h2" id="story-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.lede != blank %}<p class="lede">{{ section.settings.lede | escape }}</p>{% endif %}
+    </header>
+    <div class="values" data-reveal>
+      <figure class="values__scene">
+        <span class="photo photo--scene">
+          {% if section.settings.image %}{{ section.settings.image | image_url: width: 1536 | image_tag: loading: 'lazy' }}
+          {% else %}
+            <img src="{{ 'home.webp' | asset_url }}" width="1536" height="1024" alt="Smoked Caramel Sea Salt Popcorn beside a brass bowl of glazed kernels" loading="lazy">
+            {% assign coords = '65,18.5,24' | split: ',' %}
+            {% assign lines = 'Smoked Caramel,Sea Salt' | split: ',' %}
+            {% render 'pack-label', pos: coords, lines: lines, short_type: 'Gourmet Popcorn' %}
+          {% endif %}
+        </span>
+      </figure>
+      <ul class="values__list">{% for block in section.blocks %}<li {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.body | escape }}</p></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Our story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Our story"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why <em>5800 RC?</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro",
+      "default": "We start with the simple pleasure of passing a bowl around the table, then get every detail right."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Kitchen image"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Our story",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "Ingredients first",
+            "body": "From whole fox nuts to aged Parmesan, every recipe starts with a flavour worth keeping."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Texture matters",
+            "body": "We pop, roast or bake to get the right bite, from a delicate crisp to a full-on crunch."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Bold by design",
+            "body": "Real heat, a little smoke, a twist of citrus. There’s always a second note to discover."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Our story item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Copy"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

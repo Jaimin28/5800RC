@@ -1,0 +1,110 @@
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="h2" id="faq-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.lede != blank %}<p class="lede">{{ section.settings.lede | escape }}</p>{% endif %}
+    </header>
+    <div class="faq" data-reveal>
+      {% for block in section.blocks %}
+        {% capture shipping %}{{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}{% endcapture %}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>{{ block.settings.answer | escape | replace: '[shipping]', shipping }}</p></details>
+      {% endfor %}
+    </div>
+    <div class="section-cta"><a class="btn btn--ghost" href="#contact" data-contact>Contact us</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Help"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked <em>questions.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Questions",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "Orders ship within 48 hours and arrive in 3–5 business days across India. Shipping is free on orders over [shipping]."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Are your snacks vegetarian?",
+            "answer": "Yes, every snack is vegetarian. Vegan flavours carry a Vegan badge on the product page."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "How long do the snacks stay fresh?",
+            "answer": "Each pack shows its best-before date. Once opened, reseal the pack and finish it within a few days for the best crunch."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Can I send a snack box as a gift?",
+            "answer": "Yes. Build a gift box of three, six or nine snacks, choose a ribbon and add a note. Prices never appear on the packing slip."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Do you take bulk or corporate orders?",
+            "answer": "We pack 25 boxes or more with your logo on the card. Use Contact us and our team replies within one working day."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "What if my order arrives damaged?",
+            "answer": "Send us a photo within 48 hours of delivery and we’ll replace the pack or refund it."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Questions item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}
