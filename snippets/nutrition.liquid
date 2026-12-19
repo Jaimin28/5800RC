@@ -1,0 +1,7 @@
+{% assign rows = 'Energy|calories| kcal|250,Protein|protein|g|15,Carbohydrate|carbs|g|30,Fat|fat|g|15,Fibre|fiber|g|8' | split: ',' %}
+{% for row in rows %}
+  {% assign parts = row | split: '|' %}
+  {% assign key = parts[1] %}
+  {% assign value = nutrition[key] %}
+  {% if value != blank %}<li><span>{{ parts[0] }}</span><i><b style="--w:{{ value | times: 100.0 | divided_by: parts[3] | round | at_most: 100 }}%"></b></i><strong>{{ value | escape }}{{ parts[2] }}</strong></li>{% endif %}
+{% endfor %}

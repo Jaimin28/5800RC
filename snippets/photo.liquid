@@ -1,0 +1,107 @@
+{% comment %}Catalogue images take precedence over the Pop artwork for the original twelve handles.{% endcomment %}
+{% liquid
+  assign idx = index | default: 0
+  assign image = item.images[idx] | default: item.featured_image
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign width = 1122
+  if thumb
+    assign width = 160
+  endif
+  assign alt = image.alt | default: item.title
+  assign category = item.metafields.custom.pop.value.category
+%}
+<span class="photo photo--pack" data-category="{{ category | escape }}">
+  {% if image %}
+    {% if thumb %}
+      {{ image | image_url: width: 160 | image_tag: loading: loading, alt: alt }}
+    {% else %}
+      {{ image | image_url: width: width | image_tag: widths: '320, 480, 720, 960, 1122', sizes: '(max-width: 600px) 94vw, 560px', loading: loading, alt: alt }}
+    {% endif %}
+  {% else %}
+    {% liquid
+      case item.handle
+  when 'truffle-parmesan-popcorn'
+    assign lines = 'Truffle|Parmesan' | split: '|'
+    assign short_type = 'Gourmet Popcorn'
+    assign hero = '49.6,24,44' | split: ','
+    assign ingredients = '48.7,26,42' | split: ','
+  when 'smoked-caramel-sea-salt-popcorn'
+    assign lines = 'Smoked Caramel|Sea Salt' | split: '|'
+    assign short_type = 'Gourmet Popcorn'
+    assign hero = '49.6,23,42' | split: ','
+    assign ingredients = '50,24,42' | split: ','
+  when 'jalapeno-cheddar-kick-popcorn'
+    assign lines = 'Jalapeño|Cheddar Kick' | split: '|'
+    assign short_type = 'Gourmet Popcorn'
+    assign hero = '49.5,23,42' | split: ','
+    assign ingredients = '49,25.5,43' | split: ','
+  when 'dark-chocolate-drizzle-popcorn'
+    assign lines = 'Dark Chocolate|Drizzle' | split: '|'
+    assign short_type = 'Gourmet Popcorn'
+    assign hero = '50,23,42' | split: ','
+    assign ingredients = '49.5,26,43' | split: ','
+  when 'himalayan-pink-salt-makhana'
+    assign lines = 'Himalayan|Pink Salt' | split: '|'
+    assign short_type = 'Makhana'
+    assign hero = '50,26,43' | split: ','
+    assign ingredients = '50,27,44' | split: ','
+  when 'peri-peri-roasted-chickpeas'
+    assign lines = 'Peri-Peri' | split: '|'
+    assign short_type = 'Roasted Chickpeas'
+    assign hero = '49.5,25.5,43' | split: ','
+    assign ingredients = '48.4,27,42' | split: ','
+  when 'cracked-pepper-roasted-almonds'
+    assign lines = 'Cracked|Pepper' | split: '|'
+    assign short_type = 'Roasted Almonds'
+    assign hero = '50,25.5,43' | split: ','
+    assign ingredients = '50,26,43' | split: ','
+  when 'masala-roasted-cashew-mix'
+    assign lines = 'Masala' | split: '|'
+    assign short_type = 'Roasted Cashew Mix'
+    assign hero = '50,24.5,43' | split: ','
+    assign ingredients = '49.4,27,42' | split: ','
+  when 'cheese-herb-protein-puffs'
+    assign lines = 'Cheese|& Herb' | split: '|'
+    assign short_type = 'Protein Puffs'
+    assign hero = '49.5,26,43' | split: ','
+    assign ingredients = '48.5,27,42' | split: ','
+  when 'peri-peri-soy-protein-crisps'
+    assign lines = 'Peri-Peri|Soy' | split: '|'
+    assign short_type = 'Protein Crisps'
+    assign hero = '49,24,42' | split: ','
+    assign ingredients = '49.5,26,44' | split: ','
+  when 'peanut-butter-protein-clusters'
+    assign lines = 'Peanut|Butter' | split: '|'
+    assign short_type = 'Protein Clusters'
+    assign hero = '49.5,23.5,43' | split: ','
+    assign ingredients = '50,26,43' | split: ','
+  when 'cocoa-almond-protein-bites'
+    assign lines = 'Cocoa|Almond' | split: '|'
+    assign short_type = 'Protein Bites'
+    assign hero = '50,24,43' | split: ','
+    assign ingredients = '49.5,26,42' | split: ','
+      endcase
+      assign shots = 'hero,detail,lifestyle,ingredients' | split: ','
+      assign filename = item.handle | append: '-' | append: shots[idx]
+      if thumb
+        assign filename = filename | append: '-160'
+      endif
+      assign filename = filename | append: '.webp'
+    %}
+    {% if lines != blank %}
+      <img src="{{ filename | asset_url }}" width="1122" height="1402" alt="{{ alt | escape }}" loading="{{ loading }}" decoding="async">
+      {% unless thumb %}
+        {% if idx == 0 and hero %}
+          {% render 'pack-label', pos: hero, lines: lines, short_type: short_type %}
+        {% elsif idx == 3 and ingredients %}
+          {% render 'pack-label', pos: ingredients, lines: lines, short_type: short_type %}
+        {% endif %}
+      {% endunless %}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {% endif %}
+  {% endif %}
+</span>

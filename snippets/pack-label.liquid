@@ -1,0 +1,7 @@
+<span class="pack-label" aria-hidden="true" style="left:{{ pos[0] }}%;top:{{ pos[1] }}%;width:{{ pos[2] }}%">
+  <img src="{{ 'logo-seal.svg' | asset_url }}" width="96" height="96" alt="" loading="lazy">
+  <svg viewBox="0 0 360 174"><text class="pack-type" x="180" y="20">{{ short_type | upcase | escape }}</text>
+    {% for line in lines %}<text x="180" y="{% if lines.size == 1 %}104{% else %}{{ forloop.index0 | times: 48 | plus: 74 }}{% endif %}"{% if line.size > 11 %} textLength="340" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ line | escape }}</text>{% endfor %}
+    <path fill="#dbb468" d="M126 148h46l-10 1zM180 142l5 6-5 6-5-6zM234 148h-46l10 1z"/>
+  </svg>
+</span>

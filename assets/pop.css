@@ -1731,7 +1731,5 @@ button:disabled, .size-opt:has(input:disabled) { opacity: .52; cursor: not-allow
 .page-content :is(ul,ol) { padding-left: 1.5em; list-style: revert; }
 .page-content img { height: auto; }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation-duration: 160ms; }
-  ::view-transition-new(root) { animation-duration: 300ms; }
+  main { animation: page-in 300ms ease both; }
 }

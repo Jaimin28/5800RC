@@ -1,0 +1,15 @@
+<form action="{{ routes.search_url }}" class="wrap search-head">
+  <input type="hidden" name="type" value="product">
+  <input type="search" name="q" aria-label="Search snacks" value="{{ search.terms | escape }}" required>
+  <button type="submit" class="btn">Search</button>
+</form>
+{% paginate search.results by 50 %}
+  {% render 'catalogue', items: search.results, count: search.results_count, scene: 'pantry.webp', title: 'Search results', blurb: search.terms, crumb: 'Search', key: 'search', paginate: paginate %}
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

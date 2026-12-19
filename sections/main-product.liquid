@@ -1,0 +1,151 @@
+{% liquid
+  assign meta = product.metafields.custom.pop.value
+  assign category = meta.category | default: 'all'
+  assign current = product.selected_or_first_available_variant
+  if product.selected_variant == blank and product.variants[1].available
+    assign current = product.variants[1]
+  endif
+%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% if product.handle == 'gift-packaging' or product.id == settings.packaging.id or product.tags contains 'rc-packaging' %}
+  <div class="wrap section"><a class="btn" href="{{ routes.root_url }}pages/gifting">Build a gift box</a></div>
+{% else %}
+<section class="pdp" data-category="{{ category | escape }}" data-product="{{ product.handle }}">
+      <div class="wrap pdp__grid">
+        <div class="pdp__gallery">
+          <div class="pdp__main" data-main-shot>{% render 'photo', item: product, eager: true %}</div>
+          <div class="pdp__thumbs">{% assign labels = 'Pack,Close-up,Serving idea,Ingredients' | split: ',' %}
+            {% assign photos = product.images.size %}
+            {% if photos == 0 and meta != blank %}{% assign photos = 4 %}{% endif %}
+            {% for number in (1..photos) %}
+              {% assign idx = forloop.index0 %}
+              <button type="button" class="thumb" data-shot="{{ idx }}" aria-pressed="{{ forloop.first }}" aria-label="View {{ labels[idx] | default: number }} photo">
+                {% render 'photo', item: product, index: idx, thumb: true %}
+              </button>
+              <template data-full="{{ idx }}">{% render 'photo', item: product, index: idx, eager: true %}</template>
+            {% endfor %}</div>
+        </div>
+        <div class="pdp__info">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ routes.root_url }}collections/{{ category | escape }}">{{ category | capitalize | escape }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ meta.short_title | default: product.title | escape }}</span></nav>
+          <div class="pdp__badges"> {% for badge in meta.badges %}<span class="badge badge--line">{{ badge | escape }}</span>{% endfor %}</div>
+          <h1 class="h2 pdp__title">{{ product.title | escape }}</h1>
+          <div class="pdp__rating">{% render 'rating', item: product %}<span>{{ product.type | escape }}</span>
+             {% if product.tags contains 'Vegan' or product.tags contains 'Vegetarian' %}<span class="pdp__diet"><span class="veg-mark" aria-hidden="true"></span>{% if product.tags contains 'Vegan' %}Vegan{% else %}Vegetarian{% endif %}</span>{% endif %}</div>
+          <p class="pdp__price" data-price aria-live="polite">{% render 'price', variant: current %}</p>
+          <div class="pdp__desc">{{ product.description }}</div>
+          {% form 'product', product, id: 'ProductForm' %}
+          <fieldset class="sizes"><legend>Choose a size</legend><div class="sizes__grid">
+            {% assign labels = 'Trial,Classic,Value' | split: ',' %}
+            {% for variant in product.variants %}
+              {% assign idx = forloop.index0 %}
+              {% assign grams = variant.title | remove: 'g' | plus: 0 %}
+              <label class="size-opt">
+                <input type="radio" name="id" value="{{ variant.id }}" data-price="{{ variant.price }}" data-name="{{ variant.title | escape }}" {% if variant.id == current.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                {% if idx == 1 %}<span class="size-opt__flag">Most popular</span>{% endif %}
+                <span class="size-opt__name">{{ labels[idx] | default: 'Pack' }}</span>
+                <strong>{{ variant.title | escape }}</strong>
+                <span class="size-opt__price">{{ variant.price | money_without_trailing_zeros }}</span>
+                <small>{% unless variant.available %}Sold out{% elsif variant.compare_at_price > variant.price %}Save {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros }}{% elsif grams > 0 %}{{ variant.price | times: 0.1 | divided_by: grams | round | times: 100 | money_without_trailing_zeros }} / 10g{% endunless %}</small>
+              </label>
+              <template data-price-for="{{ variant.id }}">{% render 'price', variant: variant %}</template>
+            {% endfor %}
+          </div></fieldset>
+          <div class="pdp__buy" data-buy>
+            <div class="stepper" data-qty>
+              <button type="button" data-step="-1" aria-label="Decrease quantity" disabled><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="hidden" name="quantity" value="1"><output aria-live="polite">1</output>
+              <button type="button" data-step="1" aria-label="Increase quantity"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+            <button class="btn btn--block" type="submit" data-add-pdp {% unless current.available %}disabled{% endunless %}>{% if current.available %}Add to bag · <span data-buy-price>{{ current.price | money_without_trailing_zeros }}</span>{% else %}Sold out{% endif %}</button>
+          </div>
+           {% endform %}
+          <a class="pdp__gift"  href="{{ routes.root_url }}pages/gifting?add={{ product.handle }}"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span><strong>Send it as a gift</strong>Start a gift box with this snack, a ribbon and your note</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="pdp__ship"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg> Free delivery on orders over {{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}. Arrives in 3–5 business days across India.</p>
+          <div class="faq pdp__more">
+            <details><summary>Delivery and returns<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ships within 48 hours and arrives in 3–5 business days. If a pack arrives damaged, send us a photo within 48 hours and we’ll replace it.</p></details>
+            <details><summary>Storage<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>{{ meta.storage | default: section.settings.storage | escape }}</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if meta.notes != blank %}
+    <section class="section section--alt notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">Tasting notes</p><h2 class="h2" id="notes-title">How it <em>tastes.</em></h2></header>
+        <ol class="notes__list">{% for note in meta.notes %}
+          <li data-reveal><span class="notes__num">{{ forloop.index }}</span><h3>{{ note[0] | escape }}</h3><p>{{ note[1] | escape }}</p></li>{% endfor %}</ol>
+      </div>
+    </section>
+
+    {% endif %}
+    {% if meta.nutrition or meta.ingredients %}
+    <section class="section facts" aria-label="Nutrition and ingredients">
+      <div class="wrap facts__grid">
+        <div class="facts__img" data-reveal>{% render 'photo', item: product, index: 3 %}</div>
+        <div class="facts__copy">
+          <div class="facts__head" data-reveal><p class="eyebrow">Nutrition and ingredients</p><h2 class="h2">What’s <em>inside.</em></h2></div>
+          <div class="facts__block" data-reveal>
+            {% if meta.nutrition %}<h3>Nutrition <small>per {{ meta.nutrition.serving | escape }} serving</small></h3>
+            <ul class="nutrition">{% render 'nutrition', nutrition: meta.nutrition %}</ul>{% endif %}
+          </div>
+          <div class="facts__block" data-reveal>
+            {% if meta.ingredients %}<h3>Ingredients</h3>
+            <p>{{ meta.ingredients | escape }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% endif %}
+    {% if meta.pairings != blank %}
+    <section class="section section--alt pairings" aria-labelledby="pair-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">Goes well with</p><h2 class="h2" id="pair-title">Pairs well <em>with.</em></h2></header>
+        <div class="pairings__grid">{% for pair in meta.pairings %}
+          {% assign snack = all_products[pair[0]] %}
+          {% if snack != blank %}<a class="pairing" href="{{ snack.url }}" data-reveal>
+            <span class="pairing__img">{% render 'photo', item: snack %}</span>
+            <span class="pairing__body"><span class="eyebrow">{{ snack.type | escape }}</span><strong>{{ snack.title | escape }}</strong><p>{{ pair[1] | escape }}</p><span class="link-arrow">Discover <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </a>{% endif %}
+        {% endfor %}</div>
+      </div>
+    </section>
+
+    {% endif %}
+    {% if collections[category].products_count > 1 %}
+    <section class="section related" aria-labelledby="related-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal><p class="eyebrow">More {{ category | escape }}</p><h2 class="h2" id="related-title">Keep <em>snacking.</em></h2></header>
+        <div class="product-grid">{% for snack in collections[category].products limit: 5 %}{% unless snack.id == product.id %}{% render 'product-card', item: snack %}{% endunless %}{% endfor %}</div>
+        <div class="section-cta"><a class="btn btn--ghost" href="{{ routes.root_url }}collections/{{ category | escape }}">See all {{ category | escape }}</a></div>
+      </div>
+    </section>
+
+    {% endif %}
+    <div class="buy-bar" data-buy-bar aria-hidden="true">
+      <span class="buy-bar__img">{% render 'photo', item: product, thumb: true %}</span>
+      <span class="buy-bar__name"><strong>{{ product.title | escape }}</strong><small data-bar-meta>{{ current.title | escape }} · {{ current.price | money_without_trailing_zeros }}</small></span>
+      <button class="btn" type="submit" form="ProductForm" data-add-pdp {% unless current.available %}disabled{% endunless %} tabindex="-1">Add <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+{% endif %}
+{% for block in section.blocks %}{% render block %}{% endfor %}
+
+{% schema %}
+{
+  "name": "Snack details",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "storage",
+      "label": "Storage guidance",
+      "default": "Keep in a cool, dry place away from sunlight. Reseal after opening and enjoy within a few days for the best crunch. The best-before date is printed on the pack."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

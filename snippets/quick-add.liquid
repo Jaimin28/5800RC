@@ -1,0 +1,4 @@
+{% assign trial = item.variants.first %}
+<button class="{{ style }}" type="button" data-add="{{ trial.id }}" aria-label="{% if trial.available %}Add {{ item.title | escape }}, {{ trial.title | escape }}, to bag{% else %}Sold out{% endif %}"{% unless trial.available %} disabled{% endunless %}>
+  {% if trial.available %}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{% else %}<svg class="i" aria-hidden="true"><use href="#i-minus"/></svg>{% endif %}
+</button>
