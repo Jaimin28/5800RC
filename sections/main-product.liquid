@@ -1,11 +1,11 @@
 {% liquid
   assign meta = product.metafields.custom.pop.value
-  assign category = meta.category | default: 'all'
   assign current = product.selected_or_first_available_variant
   if product.selected_variant == blank and product.variants[1].available
     assign current = product.variants[1]
   endif
 %}
+{% capture category %}{% render 'category', item: product %}{% endcapture %}
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {% if product.handle == 'gift-packaging' or product.id == settings.packaging.id or product.tags contains 'rc-packaging' %}
   <div class="wrap section"><a class="btn" href="{{ routes.root_url }}pages/gifting">Build a gift box</a></div>
@@ -16,7 +16,7 @@
           <div class="pdp__main" data-main-shot>{% render 'photo', item: product, eager: true %}</div>
           <div class="pdp__thumbs">{% assign labels = 'Pack,Close-up,Serving idea,Ingredients' | split: ',' %}
             {% assign photos = product.images.size %}
-            {% if photos == 0 and meta != blank %}{% assign photos = 4 %}{% endif %}
+            {% if photos == 0 and category != 'all' %}{% assign photos = 4 %}{% endif %}
             {% for number in (1..photos) %}
               {% assign idx = forloop.index0 %}
               <button type="button" class="thumb" data-shot="{{ idx }}" aria-pressed="{{ forloop.first }}" aria-label="View {{ labels[idx] | default: number }} photo">
@@ -106,7 +106,7 @@
           {% assign snack = all_products[pair[0]] %}
           {% if snack != blank %}<a class="pairing" href="{{ snack.url }}" data-reveal>
             <span class="pairing__img">{% render 'photo', item: snack %}</span>
-            <span class="pairing__body"><span class="eyebrow">{{ snack.type | escape }}</span><strong>{{ snack.title | escape }}</strong><p>{{ pair[1] | escape }}</p><span class="link-arrow">Discover <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            <span class="pairing__body"><span class="eyebrow">{{ snack.metafields.custom.pop.value.short_type | default: snack.type | escape }}</span><strong>{{ snack.title | escape }}</strong><p>{{ pair[1] | escape }}</p><span class="link-arrow">Discover <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </a>{% endif %}
         {% endfor %}</div>
       </div>
@@ -117,7 +117,7 @@
     <section class="section related" aria-labelledby="related-title">
       <div class="wrap">
         <header class="section-head" data-reveal><p class="eyebrow">More {{ category | escape }}</p><h2 class="h2" id="related-title">Keep <em>snacking.</em></h2></header>
-        <div class="product-grid">{% for snack in collections[category].products limit: 5 %}{% unless snack.id == product.id %}{% render 'product-card', item: snack %}{% endunless %}{% endfor %}</div>
+        <div class="product-grid">{% for snack in collections[category].products limit: 4 %}{% unless snack.id == product.id %}{% render 'product-card', item: snack %}{% endunless %}{% endfor %}</div>
         <div class="section-cta"><a class="btn btn--ghost" href="{{ routes.root_url }}collections/{{ category | escape }}">See all {{ category | escape }}</a></div>
       </div>
     </section>

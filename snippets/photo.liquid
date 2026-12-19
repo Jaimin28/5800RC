@@ -11,9 +11,8 @@
     assign width = 160
   endif
   assign alt = image.alt | default: item.title | default: '5800 RC'
-  assign category = item.metafields.custom.pop.value.category
 %}
-<span class="photo photo--pack" data-category="{{ category | escape }}">
+<span class="photo photo--pack" data-category="{% render 'category', item: item %}">
   {% if image %}
     {% if thumb %}
       {{ image | image_url: width: 160 | image_tag: loading: loading, alt: alt }}

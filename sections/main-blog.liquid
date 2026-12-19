@@ -1,0 +1,19 @@
+<section class="wrap section page-content">
+  <h1 class="h1">{{ blog.title | escape }}</h1>
+  {% paginate blog.articles by 12 %}
+    {% for post in blog.articles %}
+      <article>
+        <h2 class="h3"><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+        <p>{{ post.excerpt_or_content | strip_html | truncatewords: 40 | escape }}</p>
+      </article>
+    {% endfor %}
+    {% if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Journal",
+  "settings": []
+}
+{% endschema %}

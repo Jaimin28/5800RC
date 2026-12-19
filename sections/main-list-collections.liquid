@@ -1,0 +1,23 @@
+<section class="wrap section">
+  <h1 class="h1">Three ways to snack.</h1>
+  <div class="arches">
+    {% assign keys = 'popcorn,roasted,protein' | split: ',' %}
+    {% for key in keys %}
+      {% assign group = collections[key] %}
+      {% assign image = key | append: '.webp' %}
+      {% if group != blank %}
+        <a class="arch-card" href="{{ group.url }}" data-category="{{ key }}">
+          <span class="arch-card__frame"><img src="{{ image | asset_url }}" width="600" height="750" loading="lazy" alt=""></span>
+          <span class="arch-card__body"><h2 class="h3">{{ group.title | escape }}</h2><span class="link-arrow">Shop {{ group.products_count }} flavours</span></span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "All collections",
+  "settings": []
+}
+{% endschema %}

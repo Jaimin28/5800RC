@@ -1,0 +1,13 @@
+<article class="wrap section page-content">
+  <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+  <h1 class="h1">{{ article.title | escape }}</h1>
+  {% if article.image %}{{ article.image | image_url: width: 1400 | image_tag: loading: 'eager' }}{% endif %}
+  {{ article.content }}
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

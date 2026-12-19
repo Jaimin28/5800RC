@@ -1,0 +1,11 @@
+{%- if item.metafields.custom.pop.value.category != blank -%}
+  {{- item.metafields.custom.pop.value.category | escape -}}
+{%- elsif item.tags contains 'rc-popcorn' -%}
+  popcorn
+{%- elsif item.tags contains 'rc-roasted' -%}
+  roasted
+{%- elsif item.tags contains 'rc-protein' -%}
+  protein
+{%- else -%}
+  all
+{%- endif -%}

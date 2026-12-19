@@ -18,7 +18,7 @@
     <div class="tabs" role="tablist" aria-label="Filter bestsellers">
       {% for key in keys %}<button class="chip" type="button" role="tab" aria-selected="{{ forloop.first }}" data-best="{{ key }}">{{ key | capitalize }}</button>{% endfor %}
     </div>
-    {% assign featured = section.settings.collection | default: snacks %}
+    {% assign featured = section.settings.collection | default: collections['bestsellers'] | default: snacks %}
     <div class="product-grid" data-best-grid role="tabpanel">
       {% for item in featured.products limit: 8 %}
         {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}

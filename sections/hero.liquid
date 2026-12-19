@@ -38,7 +38,7 @@
             {% if item == blank %}{% continue %}{% endif %}
             {% assign slide_count = slide_count | plus: 1 %}
             {% assign eager = false %}{% if slide_count == 1 %}{% assign eager = true %}{% endif %}
-            <a class="hero__slide{% if eager %} is-active{% endif %}" href="{{ item.url }}" data-category="{{ item.metafields.custom.pop.value.category | escape }}" {% unless eager %}tabindex="-1" aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+            <a class="hero__slide{% if eager %} is-active{% endif %}" href="{{ item.url }}" data-category="{% render 'category', item: item %}" {% unless eager %}tabindex="-1" aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
               {% render 'photo', item: item, eager: eager %}
             </a>
             {% capture caption %}

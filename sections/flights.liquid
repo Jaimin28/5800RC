@@ -32,7 +32,7 @@
               {% capture packs %}{{ packs }}
                 <li><a class="flight-pack" href="{{ item.url }}?variant={{ trial.id }}">
                   {% render 'photo', item: item %}
-                  <span class="flight-pack__text"><span class="eyebrow">{{ item.type | escape }}</span><strong>{{ item.title | escape }}</strong>
+                  <span class="flight-pack__text"><span class="eyebrow">{{ item.metafields.custom.pop.value.short_type | default: item.type | escape }}</span><strong>{{ item.title | escape }}</strong>
                     <small>{% for note in item.metafields.custom.pop.value.notes %}{{ note[0] | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</small>
                   </span><span class="flight-pack__price">{{ trial.price | money_without_trailing_zeros }}</span>
                 </a></li>
