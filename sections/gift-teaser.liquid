@@ -1,0 +1,80 @@
+{% liquid
+  assign handles = section.settings.handles | split: ','
+  assign packaging = settings.packaging | default: all_products['gift-packaging']
+  assign box = packaging.variants | where: 'title', 'Trio' | first
+  assign total = box.price
+  assign valid = box.available
+  for handle in handles
+    assign snack = all_products[handle]
+    assign classic = snack.variants | where: 'title', '100g' | first
+    unless classic.available
+      assign valid = false
+    endunless
+    assign total = total | plus: classic.price
+  endfor
+%}
+<section class="section" id="gifting" aria-labelledby="gift-home-title">
+    <div class="wrap">
+      <div class="gift-teaser" data-reveal>
+        <div class="gift-teaser__stage" aria-hidden="true">
+          <div class="tray tray--3" style="--ribbon:#c99a3c">
+            <div class="tray__base"><div class="tray__slots">
+              {% for handle in handles %}
+                <span class="tray__slot is-filled"><span class="tray__tin" style="--i:{{ forloop.index0 }}">{% render 'photo', item: all_products[handle], index: 1 %}</span></span>
+              {% endfor %}
+            </div></div>
+            <div class="tray__lid" aria-hidden="true">
+              <span class="tray__band tray__band--v"></span><span class="tray__band tray__band--h"></span>
+              <svg class="tray__bow" viewBox="0 0 120 84" aria-hidden="true">
+    <path d="M56 46 40 82l10-4 6 6 4-36Z"/><path d="M64 46l16 36-10-4-6 6-4-36Z"/>
+    <path d="M60 42C42 10 6 10 12 34c4 16 30 14 48 8Z"/><path d="M60 42c18-32 54-32 48-8-4 16-30 14-48 8Z"/>
+    <circle cx="60" cy="42" r="9"/></svg>
+              <img class="tray__seal" src="{{ 'logo-seal.svg' | asset_url }}" width="96" height="96" alt="" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="gift-teaser__copy">
+          <p class="eyebrow">Now gifting</p>
+          <h2 class="h2" id="gift-home-title">{{ section.settings.title }}</h2>
+          <p class="lede">{{ section.settings.intro | escape }}</p>
+          <ul class="gift-teaser__perks"><li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Hand-tied ribbon</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Your note inside</li><li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>No prices on the slip</li></ul>
+          <div class="gift-teaser__ctas">
+            <a class="btn" href="{{ routes.root_url }}pages/gifting">Explore gifting <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            {% if valid %}<p class="gift-teaser__from">Gift boxes from <strong>{{ total | money_without_trailing_zeros }}</strong></p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift box teaser",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Heading",
+      "default": "Make it a <em>gift.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Any of our snacks, boxed with a ribbon and your note. Made for Diwali, birthdays, thank-yous and teams."
+    },
+    {
+      "type": "text",
+      "id": "handles",
+      "label": "Trio product handles",
+      "default": "smoked-caramel-sea-salt-popcorn,truffle-parmesan-popcorn,himalayan-pink-salt-makhana"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Gift box teaser"
+    }
+  ]
+}
+{% endschema %}

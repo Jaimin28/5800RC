@@ -1,0 +1,116 @@
+<section class="section" id="collections" aria-labelledby="categories-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="h2" id="categories-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.lede != blank %}<p class="lede">{{ section.settings.lede | escape }}</p>{% endif %}
+    </header>
+    <div class="arches">
+      {% for block in section.blocks %}
+        {% assign key = block.settings.key %}
+        {% assign group = block.settings.collection | default: collections[key] %}
+        {% assign filename = key | append: '.webp' %}
+        <a class="arch-card" href="{{ group.url | default: routes.all_products_collection_url }}" data-category="{{ key | escape }}" data-reveal {{ block.shopify_attributes }}>
+          <span class="arch-card__frame">{% if block.settings.image %}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ filename | asset_url }}" width="600" height="750" alt="" loading="lazy">{% endif %}</span>
+          <span class="arch-card__body">
+            <h3 class="h3">{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.blurb | escape }}</p>
+            <span class="link-arrow">Shop {{ group.products_count }} flavours <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Snack collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "The collections"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three ways <em>to snack.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro",
+      "default": "Sweet or savoury, light or loaded with protein. Every collection is made in small batches."
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Snack collections",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "key": "popcorn",
+            "title": "Gourmet Popcorn",
+            "blurb": "Airy kernels, hand-tossed in small batches. Sweet, savoury and everything in between."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "key": "roasted",
+            "title": "Healthy Roasted",
+            "blurb": "A gentler crunch, from pink salt makhana to peppery almonds."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "key": "protein",
+            "title": "Protein Snacks",
+            "blurb": "Puffs, crisps and bites with 10–13g of protein per 40g serving."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Snack collections item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "key",
+          "label": "Default collection handle"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "blurb",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

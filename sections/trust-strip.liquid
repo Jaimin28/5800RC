@@ -1,0 +1,40 @@
+<section class="trust" aria-label="Why shop with us">
+  <ul class="wrap trust__list">
+    <li><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Free shipping over {{ settings.free_shipping | times: 100 | money_without_trailing_zeros }}</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>{{ section.settings.fresh | escape }}</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span>{{ section.settings.shipping | escape }}</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>{{ section.settings.payment | escape }}</span></li>
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "fresh",
+      "label": "Freshness",
+      "default": "Small batches, packed fresh"
+    },
+    {
+      "type": "text",
+      "id": "shipping",
+      "label": "Shipping",
+      "default": "Ships within 48 hours"
+    },
+    {
+      "type": "text",
+      "id": "payment",
+      "label": "Payments",
+      "default": "Secure UPI and card payments"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Trust strip"
+    }
+  ]
+}
+{% endschema %}

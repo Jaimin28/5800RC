@@ -1,0 +1,71 @@
+{% liquid
+  assign snacks = settings.snacks | default: collections.all
+  assign count = snacks.products_count
+  for snack in snacks.products
+    if snack.handle == 'gift-packaging' or snack.id == settings.packaging.id or snack.tags contains 'rc-packaging'
+      assign count = count | minus: 1
+    endif
+  endfor
+%}
+<section class="section section--alt bestsellers" id="bestsellers" aria-labelledby="bestsellers-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="h2" id="bestsellers-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.lede != blank %}<p class="lede">{{ section.settings.lede | escape }}</p>{% endif %}
+    </header>
+    {% assign keys = 'all,popcorn,roasted,protein' | split: ',' %}
+    <div class="tabs" role="tablist" aria-label="Filter bestsellers">
+      {% for key in keys %}<button class="chip" type="button" role="tab" aria-selected="{{ forloop.first }}" data-best="{{ key }}">{{ key | capitalize }}</button>{% endfor %}
+    </div>
+    {% assign featured = section.settings.collection | default: snacks %}
+    <div class="product-grid" data-best-grid role="tabpanel">
+      {% for item in featured.products limit: 8 %}
+        {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}
+          {% render 'product-card', item: item %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+    {% for key in keys offset: 1 %}
+      <template data-category-grid="{{ key }}">{% for item in collections[key].products limit: 8 %}{% render 'product-card', item: item %}{% endfor %}</template>
+    {% endfor %}
+    <div class="section-cta"><a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">View all {{ count }} snacks</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bestsellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our most-loved <em>snacks.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro",
+      "default": "The flavours our customers reorder most."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Featured collection"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Bestsellers"
+    }
+  ]
+}
+{% endschema %}

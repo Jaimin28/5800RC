@@ -1,0 +1,114 @@
+{% liquid
+  assign snacks = settings.snacks | default: collections.all
+  assign ratings = 0
+  assign total = 0
+  assign count = snacks.products_count
+  for snack in snacks.products
+    if snack.handle == 'gift-packaging' or snack.id == settings.packaging.id or snack.tags contains 'rc-packaging'
+      assign count = count | minus: 1
+      continue
+    endif
+    assign stars = snack.metafields.reviews.rating.value.rating | default: snack.metafields.custom.pop.value.rating
+    if stars != blank
+      assign total = total | plus: stars
+      assign ratings = ratings | plus: 1
+    endif
+  endfor
+  if ratings > 0
+    assign average = total | times: 1.0 | divided_by: ratings | round: 1
+  endif
+%}
+{% if section.blocks.size > 0 %}
+<section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">Reviews</p><h2 class="h2" id="reviews-title">{{ section.settings.heading }}</h2>
+      {% if average %}<p class="lede">{{ average }} out of 5 average rating across our {{ count }} flavours.</p>{% endif %}
+    </header>
+    <div class="review-show" data-reviews data-reveal aria-roledescription="carousel" aria-label="Customer reviews">
+      <div class="review-show__slides" aria-live="polite">
+        {% for block in section.blocks %}
+          {% assign item = block.settings.product %}
+          <div class="review-slide{% if forloop.first %} is-active{% endif %}" data-review-slide aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" {{ block.shopify_attributes }}>
+            <div class="review-slide__media">
+              {% render 'photo', item: item, index: 2 %}
+              {% if item != blank %}
+                <div class="review-slide__product">
+                  <a href="{{ item.url }}"><span>Reviewed</span><strong>{{ item.title | escape }}</strong></a>
+                  {% render 'quick-add', item: item, style: 'review-slide__add' %}
+                </div>
+              {% endif %}
+            </div>
+            <figure class="review-slide__body">
+              <span class="stars" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <blockquote>{{ block.settings.quote | escape }}</blockquote>
+              <figcaption><strong>{{ block.settings.name | escape }}</strong><span>{{ block.settings.city | escape }}</span></figcaption>
+            </figure>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="review-show__nav">
+        <div class="review-tabs" role="tablist" aria-label="Choose a review">
+          {% for block in section.blocks %}
+            <button class="review-tab" type="button" role="tab" aria-selected="{{ forloop.first }}" data-review-tab="{{ forloop.index0 }}">
+              <span class="review-tab__avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | escape }}</span>
+              <span class="review-tab__who"><strong>{{ block.settings.name | escape }}</strong><small>{{ block.settings.product.type | escape }}</small></span>
+              <span class="review-tab__bar" aria-hidden="true"><span></span></span>
+            </button>
+          {% endfor %}
+        </div>
+        <button class="icon-btn review-show__toggle" type="button" data-review-toggle aria-label="Pause reviews"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+{% elsif request.design_mode %}<p class="wrap">Add customer review blocks to display this section.</p>{% endif %}
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What snackers <em>are saying.</em>"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Customer reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Customer reviews item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Snack"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

@@ -10,7 +10,7 @@
   if thumb
     assign width = 160
   endif
-  assign alt = image.alt | default: item.title
+  assign alt = image.alt | default: item.title | default: '5800 RC'
   assign category = item.metafields.custom.pop.value.category
 %}
 <span class="photo photo--pack" data-category="{{ category | escape }}">
@@ -22,7 +22,8 @@
     {% endif %}
   {% else %}
     {% liquid
-      case item.handle
+      assign handle = item.handle | default: item
+      case handle
   when 'truffle-parmesan-popcorn'
     assign lines = 'Truffle|Parmesan' | split: '|'
     assign short_type = 'Gourmet Popcorn'
@@ -85,7 +86,7 @@
     assign ingredients = '49.5,26,42' | split: ','
       endcase
       assign shots = 'hero,detail,lifestyle,ingredients' | split: ','
-      assign filename = item.handle | append: '-' | append: shots[idx]
+      assign filename = handle | append: '-' | append: shots[idx]
       if thumb
         assign filename = filename | append: '-160'
       endif

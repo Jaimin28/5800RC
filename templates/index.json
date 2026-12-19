@@ -1,10 +1,215 @@
 {
   "sections": {
-    "main-index": {
-      "type": "main-index"
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "handle": "smoked-caramel-sea-salt-popcorn",
+            "kicker": "Now popping",
+            "note": "Brittle caramel, a whisper of smoke."
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "handle": "himalayan-pink-salt-makhana",
+            "kicker": "Lightly roasted",
+            "note": "Fox nuts with a pinch of pink salt."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "handle": "cocoa-almond-protein-bites",
+            "kicker": "10g+ protein",
+            "note": "Dark cocoa, soft dates, roasted almond."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "trust-strip": {
+      "type": "trust-strip"
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "key": "popcorn",
+            "title": "Gourmet Popcorn",
+            "blurb": "Airy kernels, hand-tossed in small batches. Sweet, savoury and everything in between."
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "key": "roasted",
+            "title": "Healthy Roasted",
+            "blurb": "A gentler crunch, from pink salt makhana to peppery almonds."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "key": "protein",
+            "title": "Protein Snacks",
+            "blurb": "Puffs, crisps and bites with 10–13g of protein per 40g serving."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "bestsellers": {
+      "type": "bestsellers"
+    },
+    "flights": {
+      "type": "flights",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "Sweet",
+            "description": "Caramel, dark chocolate and cocoa",
+            "handles": "smoked-caramel-sea-salt-popcorn,dark-chocolate-drizzle-popcorn,cocoa-almond-protein-bites"
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Savoury",
+            "description": "Truffle, pink salt and herbs",
+            "handles": "truffle-parmesan-popcorn,himalayan-pink-salt-makhana,cheese-herb-protein-puffs"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Spicy",
+            "description": "Jalapeño, peri-peri and chilli",
+            "handles": "jalapeno-cheddar-kick-popcorn,peri-peri-roasted-chickpeas,peri-peri-soy-protein-crisps"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "gift-teaser": {
+      "type": "gift-teaser"
+    },
+    "story": {
+      "type": "story",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "Ingredients first",
+            "body": "From whole fox nuts to aged Parmesan, every recipe starts with a flavour worth keeping."
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Texture matters",
+            "body": "We pop, roast or bake to get the right bite, from a delicate crisp to a full-on crunch."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Bold by design",
+            "body": "Real heat, a little smoke, a twist of citrus. There’s always a second note to discover."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews"
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "Orders ship within 48 hours and arrive in 3–5 business days across India. Shipping is free on orders over [shipping]."
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "question": "Are your snacks vegetarian?",
+            "answer": "Yes, every snack is vegetarian. Vegan flavours carry a Vegan badge on the product page."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "question": "How long do the snacks stay fresh?",
+            "answer": "Each pack shows its best-before date. Once opened, reseal the pack and finish it within a few days for the best crunch."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "question": "Can I send a snack box as a gift?",
+            "answer": "Yes. Build a gift box of three, six or nine snacks, choose a ribbon and add a note. Prices never appear on the packing slip."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "question": "Do you take bulk or corporate orders?",
+            "answer": "We pack 25 boxes or more with your logo on the card. Use Contact us and our team replies within one working day."
+          }
+        },
+        "item5": {
+          "type": "item",
+          "settings": {
+            "question": "What if my order arrives damaged?",
+            "answer": "Send us a photo within 48 hours of delivery and we’ll replace the pack or refund it."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5"
+      ]
     }
   },
   "order": [
-    "main-index"
+    "hero",
+    "trust-strip",
+    "categories",
+    "bestsellers",
+    "flights",
+    "gift-teaser",
+    "story",
+    "reviews",
+    "faq"
   ]
 }

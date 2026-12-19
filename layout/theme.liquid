@@ -22,6 +22,7 @@
   {{ 'pop.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
   <script src="{{ 'catalogue.js' | asset_url }}" defer></script>
+  {% if request.page_type == 'index' %}<script src="{{ 'home.js' | asset_url }}" defer></script>{% endif %}
 </head>
 <body data-view="{% if request.page_type == 'index' %}home{% else %}{{ request.page_type }}{% endif %}"
   data-root="{{ routes.root_url }}" data-shop="{{ routes.all_products_collection_url }}"
