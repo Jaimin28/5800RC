@@ -16,4 +16,23 @@ See [Contributing](CONTRIBUTING.md) for the branch workflow, commit examples, re
 
 The approved snapshot is `5800-RC-redesign-pop.html`. Its SHA-256 digest is `3f6d61f16afa4e8a82d0c6a11b36b38bef65c8e4da4c4ef961e5c98c1fa3bbbf`. Use a local copy to compare storefront changes. Record any approved change to the reference in its own PR.
 
-This repository currently contains the project setup. Installable theme files will arrive in feature pull requests.
+## Local development
+
+Use Node.js 24, npm and desktop Chrome. From the repository root run the following commands.
+
+```sh
+npm ci
+npm run check
+npm test
+npm run preview
+```
+
+Open [the local store](http://127.0.0.1:5800/). The preview binds to this computer. Stop it with Ctrl+C. It uses LiquidJS, local product fixtures and a temporary in-memory cart shared across tabs. It cannot process real orders or submissions. Use sample information only.
+
+`npm run check` runs Shopify Theme Check, parses the storefront JavaScript and checks 22 local routes plus empty and sold-out states. `npm test` runs the Chrome journeys and writes captures under `test-results/`. Set `RC_SYNTHETIC=1` to force the synthetic catalogue if a private `tests/local-catalogue.json` is present. Restart the preview after editing snippets, settings or fixtures.
+
+## Store handoff
+
+Run `npm run package` to build a Shopify upload ZIP. The package contains only the Shopify theme directories. Store-specific content, the test harness, private catalogue fixtures and Git metadata stay outside the package.
+
+Follow the [setup and verification guide](docs/store-setup.md) for the catalogue, theme editor, shipping, gifting, and final store tests. A merge or package build does not deploy a store.
