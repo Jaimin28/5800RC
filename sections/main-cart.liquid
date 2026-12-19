@@ -1,0 +1,21 @@
+<div class="wrap section cart-page" data-cart-panel>
+  <h1 class="h2">Your bag</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for line in cart.items %}
+        <p>{{ line.title | escape }} × {{ line.quantity }} · {{ line.final_line_price | money_without_trailing_zeros }}</p>
+      {% endfor %}
+      <p>Subtotal {{ cart.total_price | money_without_trailing_zeros }}</p>
+      <button class="btn" type="submit" name="checkout">Checkout</button>
+    </form>
+  {% else %}
+    <p>{{ 'general.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.shop' | t }}</a>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Shopping bag",
+  "settings": []
+}
+{% endschema %}
