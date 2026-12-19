@@ -37,8 +37,10 @@
         <div>
           <h3>Help</h3>
           <a href="{{ routes.root_url }}#faq">FAQ</a>
-          <a href="{{ shop.shipping_policy.url | default: routes.root_url }}">Shipping &amp; delivery</a>
-          <a href="{{ shop.refund_policy.url | default: routes.root_url }}">Returns</a>
+          {% if shop.shipping_policy.url != blank %}<a href="{{ shop.shipping_policy.url }}">Shipping &amp; delivery</a>{% else %}<a href="{{ routes.root_url }}#faq">Shipping &amp; delivery</a>{% endif %}
+          {% if shop.refund_policy.url != blank %}<a href="{{ shop.refund_policy.url }}">Returns</a>{% else %}<a href="#contact" data-contact>Returns</a>{% endif %}
+          {% if shop.privacy_policy.url != blank %}<a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}
+          {% if shop.terms_of_service.url != blank %}<a href="{{ shop.terms_of_service.url }}">Terms of service</a>{% endif %}
           <a href="#contact" data-contact>Contact us</a>
         </div>
       {% endif %}

@@ -12,7 +12,7 @@
         {% assign trial = item.variants.first %}
         <a class="mini" href="{{ item.url }}" style="--i:{{ forloop.index0 }}">
           {% render 'photo', item: item, thumb: true %}
-          <span><strong>{{ item.title | escape }}</strong><small>{{ item.type | escape }} · {{ trial.title | escape }} · {{ trial.price | money_without_trailing_zeros }}</small></span>
+          <span><strong>{{ item.title | escape }}</strong><small>{{ item.metafields.custom.pop.value.short_type | default: item.type | escape }} · {{ trial.title | escape }} · {{ trial.price | money_without_trailing_zeros }}</small></span>
           <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       {% endunless %}

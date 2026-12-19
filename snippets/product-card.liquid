@@ -4,7 +4,7 @@
   assign rating = item.metafields.reviews.rating.value.rating | default: meta.rating | default: 0
   assign level = heading | default: 3
 %}
-<article class="card" data-category="{{ meta.category | escape }}" data-reveal
+<article class="card" data-category="{% render 'category', item: item %}" data-reveal
   data-price="{{ trial.price }}" data-rating="{{ rating | escape }}" data-tags="{{ item.tags | json | escape }}">
   <div class="card__media">
     {% render 'photo', item: item, eager: eager %}

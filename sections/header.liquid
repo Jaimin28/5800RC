@@ -65,7 +65,7 @@
         <h3 class="eyebrow">Popular picks</h3><div class="search-results">
           {% for item in picks.products limit: 6 %}
             {% unless item.handle == 'gift-packaging' or item.id == settings.packaging.id or item.tags contains 'rc-packaging' %}
-              <a class="mini" href="{{ item.url }}">{% render 'photo', item: item, thumb: true %}<span><strong>{{ item.title | escape }}</strong><small>{{ item.type | escape }} · {{ item.variants.first.title | escape }} · {{ item.variants.first.price | money_without_trailing_zeros }}</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+              <a class="mini" href="{{ item.url }}">{% render 'photo', item: item, thumb: true %}<span><strong>{{ item.title | escape }}</strong><small>{{ item.metafields.custom.pop.value.short_type | default: item.type | escape }} · {{ item.variants.first.title | escape }} · {{ item.variants.first.price | money_without_trailing_zeros }}</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
             {% endunless %}
           {% endfor %}
         </div>

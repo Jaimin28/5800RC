@@ -52,7 +52,7 @@
           {% for block in section.blocks %}
             <button class="review-tab" type="button" role="tab" aria-selected="{{ forloop.first }}" data-review-tab="{{ forloop.index0 }}">
               <span class="review-tab__avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | escape }}</span>
-              <span class="review-tab__who"><strong>{{ block.settings.name | escape }}</strong><small>{{ block.settings.product.type | escape }}</small></span>
+              <span class="review-tab__who"><strong>{{ block.settings.name | escape }}</strong><small>{{ block.settings.product.metafields.custom.pop.value.short_type | default: block.settings.product.type | escape }}</small></span>
               <span class="review-tab__bar" aria-hidden="true"><span></span></span>
             </button>
           {% endfor %}
