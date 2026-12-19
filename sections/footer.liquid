@@ -1,0 +1,80 @@
+<footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-note" data-reveal>
+        <p class="eyebrow eyebrow--gold">A note from our kitchen</p>
+        <h2 class="footer-title">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.copy | escape }}</p>
+        {% form 'customer', id: 'Newsletter', class: 'newsletter' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn btn--light" type="submit">Subscribe <svg class="i"><use href="#i-arrow"/></svg></button>
+          <p class="newsletter__status" role="status" aria-live="polite">{% if form.posted_successfully? %}You’re on the list.{% else %}{{ form.errors | default_errors }}{% endif %}</p>
+        {% endform %}
+        <p class="payments"><span>We accept</span><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        {% if section.settings.menu != blank %}
+          {% for group in section.settings.menu.links %}
+            <div><h3>{{ group.title | escape }}</h3>
+            {% for link in group.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div>
+          {% endfor %}
+        {% else %}
+        <div>
+          <h3>Shop</h3>
+          <a href="{{ routes.all_products_collection_url }}">All snacks</a>
+          <a href="{{ routes.root_url }}collections/popcorn">Gourmet popcorn</a>
+          <a href="{{ routes.root_url }}collections/roasted">Healthy roasted</a>
+          <a href="{{ routes.root_url }}collections/protein">Protein snacks</a>
+        </div>
+        <div>
+          <h3>Discover</h3>
+          <a href="{{ routes.root_url }}pages/gifting">Gift boxes &amp; hampers</a>
+          <a href="{{ routes.root_url }}#flights">Tasting flights</a>
+          <a href="{{ routes.root_url }}#story">Our story</a>
+          <a href="{{ routes.root_url }}#reviews">Reviews</a>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <a href="{{ routes.root_url }}#faq">FAQ</a>
+          <a href="{{ shop.shipping_policy.url | default: routes.root_url }}">Shipping &amp; delivery</a>
+          <a href="{{ shop.refund_policy.url | default: routes.root_url }}">Returns</a>
+          <a href="#contact" data-contact>Contact us</a>
+        </div>
+      {% endif %}
+      </nav>
+    </div>
+    <div class="footer-mark" aria-hidden="true">
+      <span>5800</span><span class="footer-mark__rc">RC</span>
+    </div>
+    <div class="wrap footer-base">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }} · Gourmet Snacks</p>
+      <p>The future of gourmet snacking.</p>
+      <a href="#main" data-top>Back to top ↑</a>
+    </div>
+  </footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Heading",
+      "default": "New flavours land here <em>first.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Newsletter copy",
+      "default": "Seasonal releases, tasting-flight drops and the occasional recipe. No spam, just snacks."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu with groups"
+    }
+  ]
+}
+{% endschema %}
