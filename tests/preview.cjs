@@ -5,7 +5,8 @@ const path = require('node:path');
 const { render, all_products } = require('./render.cjs');
 const { cart, api } = require('./mock.cjs')();
 const port = Number(process.env.PORT || 5800);
-const origin = 'http://127.0.0.1:' + port;
+const bindAddress = process.env.RC_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1';
+const allowedHosts = new Set(['127.0.0.1:' + port, 'localhost:' + port]);
 const types = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
@@ -23,7 +24,8 @@ const server = http.createServer(async (req, res) => {
     res.end(body);
   };
   try {
-    if (req.headers.host !== '127.0.0.1:' + port || (req.headers.origin && req.headers.origin !== origin))
+    const origin = 'http://' + req.headers.host;
+    if (!allowedHosts.has(req.headers.host) || (req.headers.origin && req.headers.origin !== origin))
       return send(403, 'Local preview only');
     const url = new URL(req.url, origin),
       route = url.pathname;
@@ -73,4 +75,4 @@ const server = http.createServer(async (req, res) => {
     return send(500, 'Preview failed. Check the local console.');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log('Local preview at ' + origin));
+server.listen(port, bindAddress, () => console.log('Local preview at http://127.0.0.1:' + port));

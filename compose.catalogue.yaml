@@ -1,0 +1,9 @@
+services:
+  preview:
+    volumes:
+      - type: bind
+        source: ./tests/local-catalogue.json
+        target: /app/tests/local-catalogue.json
+        read_only: true
+        bind:
+          create_host_path: false

@@ -18,6 +18,25 @@ The approved snapshot is `5800-RC-redesign-pop.html`. Its SHA-256 digest is `3f6
 
 ## Local development
 
+### Docker preview
+
+With Docker Engine and Docker Compose installed, run these commands from the repository root. Stop any existing preview on port 5800 first.
+
+```sh
+docker compose up --build --wait
+docker compose ps
+```
+
+Open [the local store](http://127.0.0.1:5800/). The container includes Node.js and sample products. No Shopify login is needed. To use your own local catalogue, place it in the ignored file `tests/local-catalogue.json` and start with the following command instead.
+
+```sh
+docker compose -f compose.yaml -f compose.catalogue.yaml up --build --wait
+```
+
+The extra Compose file mounts the catalogue read-only at runtime. The image excludes it. Rerun the same start command after theme edits. After editing only the mounted catalogue, run `docker compose restart preview`. Use `docker compose logs preview` to diagnose errors and `docker compose down` to stop. Restarting clears the temporary cart. Checkout and form submissions are simulated.
+
+### Native preview and tests
+
 Use Node.js 24, npm and desktop Chrome. From the repository root run the following commands.
 
 ```sh

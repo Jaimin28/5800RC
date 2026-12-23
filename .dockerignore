@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!assets/
+!config/
+!layout/
+!locales/
+!sections/
+!snippets/
+!templates/
+!tests/
+tests/**
+!tests/fixtures.cjs
+!tests/mock.cjs
+!tests/preview.cjs
+!tests/render.cjs
+config/settings_data.*.json
