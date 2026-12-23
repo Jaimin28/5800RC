@@ -1,0 +1,12 @@
+name: rc5800
+services:
+  preview:
+    build: .
+    ports:
+      - "127.0.0.1:5800:5800"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

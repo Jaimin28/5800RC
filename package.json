@@ -11,9 +11,11 @@
     "preview": "node tests/preview.cjs",
     "package": "shopify theme package --no-input"
   },
+  "dependencies": {
+    "liquidjs": "10.31.0"
+  },
   "devDependencies": {
     "@shopify/cli": "5.2.8",
-    "liquidjs": "10.31.0",
     "playwright": "1.66.1"
   }
 }
